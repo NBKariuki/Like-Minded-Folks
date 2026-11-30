@@ -630,7 +630,7 @@ const MOTIV_END_MS = Date.UTC(CUR_YEAR, 10, 14, 21, 0, 0);
 // Quiet season: 15 Nov to 31 Dec. It lifts on 1 Jan automatically, because CUR_YEAR rolls over.
 function quietSeason() { return Date.now() >= MOTIV_END_MS; }
 // Google Apps Script web app that saves requests to the Withdrawals sheet
-const WITHDRAW_URL = 'https://script.google.com/macros/s/AKfycbwSmVsOR4myuNNcdVxmB7UbghLlNVtNBDN3QsRtbxJ5P2Vyo52Q0h3IstjjLMFDJepo/exec';
+const WITHDRAW_URL = 'https://script.google.com/macros/s/AKfycbwQlChtBp-8oQKsJ8x169K9Gko9KIwmanyJOtPPhtJ0mDcCnsYfEyyyc6JT299BBcCH/exec';
 
 // Kenyan mobile number -> 2547XXXXXXXX / 2541XXXXXXXX, or '' if not valid
 function normPhone(raw) {
