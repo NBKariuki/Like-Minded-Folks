@@ -1480,16 +1480,24 @@ function App() {
         headers: {'Content-Type': 'text/plain;charset=utf-8'},
         body: JSON.stringify(req)
       });
-      const out = await res.json();
+      const raw = await res.text();
+      let out;
+      try { out = JSON.parse(raw); }
+      catch (_) { throw new Error('BADREPLY HTTP ' + res.status); }
       if (!out.ok) throw new Error(out.error || 'Not saved');
       const updated = {...wdrawReqs, [a]: req};
       setWdrawReqs(updated);
       localStorage.setItem('mmf_wdraw_'+CUR_YEAR, JSON.stringify(updated));
       setWizStep(5);
     } catch(e) {
-      setWdrawErr(String(e.message||'').includes('closed')
-        ? 'The withdrawal window is closed.'
-        : 'Could not send your request. Check your internet and try again.');
+      console.error('Withdrawal submit failed:', e);
+      const m = String(e.message || '');
+      setWdrawErr(
+        m.toLowerCase().includes('closed') ? 'The withdrawal window is closed.'
+        : m.includes('Failed to fetch') ? 'Could not reach the server. Check your internet and try again.'
+        : m.includes('BADREPLY') ? 'The server gave an unexpected reply. Please tell the admin. (' + m + ')'
+        : 'Could not save your request: ' + m
+      );
     }
     setWdrawBusy(false);
   };
